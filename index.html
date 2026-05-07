@@ -1,0 +1,1308 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="S.W.BERNHARDT  สางใบ ตัด โหลด ขนส่ง พร้อมระบบจองคิวออนไลน์" />
+  <title>S.W.BERNHARDT </title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --glass-bg: rgba(255, 255, 255, 0.05);
+      --glass-panel: rgba(255, 255, 255, 0.07);
+      --glass-panel-strong: rgba(255, 255, 255, 0.1);
+      --glass-blur: blur(20px);
+      --glow-shadow: 0 0 25px rgba(255, 255, 255, 0.18), 0 0 10px rgba(255, 255, 255, 0.12);
+      --text-white: #ffffff;
+      --text-soft: rgba(255, 255, 255, 0.74);
+      --line-soft: rgba(255, 255, 255, 0.12);
+      --line-strong: rgba(255, 255, 255, 0.2);
+      --green: #7ce0a7;
+      --green-2: #b8f0cb;
+      --blue: #9be8ff;
+      --amber: #f4d77c;
+      --danger: #ffb1b1;
+      --shadow-card: 0 22px 55px rgba(0, 0, 0, 0.24);
+      --radius-xl: 34px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding-top: 100px;
+      font-family: "Inter", "Noto Sans Thai", sans-serif;
+      overflow-x: hidden;
+      color: var(--text-white);
+      background:
+        linear-gradient(rgba(0, 18, 20, 0.52), rgba(0, 18, 20, 0.82)),
+        url("images/bio.jpg") no-repeat center center fixed;
+      background-size: cover;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 10% 15%, rgba(155, 232, 255, 0.14), transparent 24%),
+        radial-gradient(circle at 80% 22%, rgba(124, 224, 167, 0.12), transparent 24%),
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: auto, auto, 44px 44px, 44px 44px;
+      opacity: 0.85;
+      z-index: -1;
+    }
+
+    .shell {
+      width: min(1200px, calc(100% - 28px));
+      margin: 0 auto 48px;
+      display: grid;
+      gap: 22px;
+    }
+
+    .glass-panel,
+    .glass-card,
+    .portal-card,
+    .service-card,
+    .stat-card,
+    .info-card,
+    .news-card,
+    .news-side-card,
+    .job-card,
+    .booking-card,
+    .footer-card {
+      background: var(--glass-panel);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--line-soft);
+      box-shadow: var(--shadow-card);
+    }
+
+    .topbar-wrap {
+      position: fixed;
+      top: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 95%;
+      max-width: 1200px;
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border-radius: 50px;
+      padding: 14px 30px;
+      box-shadow: var(--glow-shadow);
+      z-index: 10000;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-sizing: border-box;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: var(--text-white);
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+      letter-spacing: 1px;
+      font-weight: 800;
+    }
+
+    .nav {
+      display: flex;
+      gap: 26px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nav a {
+      color: var(--text-white);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      transition: opacity 0.3s;
+    }
+
+    .nav a:hover {
+      opacity: 0.7;
+    }
+
+    .login-portals {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .login-portals a {
+      background: rgba(255, 255, 255, 0.15);
+      color: var(--text-white);
+      padding: 8px 18px;
+      border-radius: 22px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .login-portals a:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.4fr 0.9fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .hero-main,
+    .hero-side {
+      border-radius: var(--radius-xl);
+      padding: 32px 30px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-main-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+      gap: 24px;
+      align-items: start;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-copy-wrap {
+      min-width: 0;
+    }
+
+    .hero-main::after,
+    .hero-side::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(120deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.02) 28%, rgba(255, 255, 255, 0.08) 45%, rgba(255, 255, 255, 0) 68%);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--green-2);
+      margin-bottom: 18px;
+    }
+
+    .eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--green);
+      box-shadow: 0 0 12px rgba(124, 224, 167, 0.55);
+    }
+
+    .hero-title {
+      font-size: clamp(2.6rem, 5vw, 4.7rem);
+      line-height: 1.02;
+      font-weight: 800;
+      margin-bottom: 14px;
+      text-shadow: 0 0 24px rgba(155, 232, 255, 0.18);
+    }
+
+    .hero-title .accent {
+      color: var(--blue);
+    }
+
+    .hero-copy {
+      max-width: 700px;
+      color: var(--green-2);
+      font-size: 17px;
+      line-height: 1.85;
+      margin-bottom: 24px;
+      text-shadow: 0 0 12px rgba(124, 224, 167, 0.12);
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .main-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 0 22px;
+      border-radius: 16px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: transform 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+    }
+
+    .main-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .main-btn.primary {
+      background: linear-gradient(135deg, var(--green), #49c57d);
+      color: #0d2417;
+    }
+
+    .main-btn.secondary {
+      background: linear-gradient(135deg, var(--green), #49c57d);
+      color: #0d2417;
+      border: 1px solid rgba(124, 224, 167, 0.35);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .stat-card {
+      border-radius: var(--radius-lg);
+      padding: 18px;
+    }
+
+    .stat-value {
+      font-size: 30px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      color: var(--text-soft);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .hero-side h3,
+    .section-head h2,
+    .booking-card h2,
+    .news-card h3,
+    .job-card h2,
+    .footer-brand h3 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .hero-side p,
+    .section-head p,
+    .job-card p,
+    .footer-card p {
+      color: var(--text-soft);
+      line-height: 1.8;
+    }
+
+    .price-grid {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .info-card {
+      border-radius: 20px;
+      padding: 16px 18px;
+    }
+
+    .info-card .label {
+      color: var(--text-soft);
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .info-card .value {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .info-card .sub {
+      color: var(--text-soft);
+      font-size: 13px;
+    }
+
+    .queue-box {
+      margin-top: 14px;
+      border-radius: 20px;
+      padding: 16px 18px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .queue-box .queue-value {
+      font-size: 24px;
+      font-weight: 800;
+      margin-top: 8px;
+    }
+
+    .market-box {
+      margin-top: 14px;
+      border-radius: 20px;
+      padding: 16px 18px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .market-box--left {
+      margin-top: 0;
+      height: 100%;
+    }
+
+    .market-title-bar {
+      display: block;
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--blue);
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.05;
+      text-shadow: 0 0 24px rgba(155, 232, 255, 0.18);
+    }
+
+    .market-box h4 {
+      margin-bottom: 12px;
+      font-size: 15px;
+    }
+
+    .market-table-wrap {
+      overflow-x: auto;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .market-table {
+      width: 100%;
+      min-width: 320px;
+      border-collapse: collapse;
+    }
+
+    .market-table th,
+    .market-table td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      vertical-align: top;
+      font-size: 13px;
+    }
+
+    .market-table th {
+      color: var(--green-2);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .market-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .market-symbol {
+      color: var(--green-2);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+
+    .market-note {
+      color: var(--text-soft);
+      line-height: 1.6;
+    }
+
+    .market-empty {
+      text-align: center;
+      color: var(--text-soft);
+    }
+
+    .section {
+      border-radius: var(--radius-xl);
+      padding: 30px;
+    }
+
+    .section-head {
+      margin-bottom: 22px;
+    }
+
+    .section-copy {
+      color: var(--blue);
+      line-height: 1.8;
+      margin-top: 10px;
+      text-shadow: 0 0 10px rgba(155, 232, 255, 0.1);
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .service-card {
+      border-radius: 24px;
+      padding: 22px;
+      min-height: 250px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .service-no {
+      color: var(--green-2);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .service-card h3 {
+      font-size: 22px;
+    }
+
+    .divider {
+      width: 48px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.18);
+      margin-top: auto;
+    }
+
+    .booking-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+    }
+
+    .booking-card,
+    .job-card {
+      border-radius: var(--radius-xl);
+      padding: 28px;
+    }
+
+    .booking-card .section-head h2,
+    .job-card .section-head h2,
+    .news-card .section-head h2,
+    .service-card h3,
+    .news-item h4,
+    .footer-brand h3 {
+      color: var(--text-white);
+      -webkit-text-stroke: 0.3px rgba(155, 232, 255, 0.22);
+      text-shadow: 0 0 20px rgba(155, 232, 255, 0.12);
+    }
+
+    .section-head .muted,
+    .service-no,
+    .news-meta,
+    .market-symbol {
+      color: var(--green-2);
+      text-shadow: 0 0 10px rgba(124, 224, 167, 0.12);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--blue);
+      -webkit-text-stroke: 0.2px rgba(255, 255, 255, 0.2);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      border: 1px solid rgba(155, 232, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-white);
+      border-radius: 16px;
+      padding: 12px 14px;
+      outline: none;
+      font: inherit;
+      min-height: 46px;
+    }
+
+    .field textarea {
+      min-height: 104px;
+      resize: vertical;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(155, 232, 255, 0.1);
+    }
+
+    .check-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(124, 224, 167, 0.14);
+      min-height: 34px;
+    }
+
+    .check-item input {
+      margin-top: 0;
+      accent-color: var(--green);
+      width: 12px;
+      height: 12px;
+      min-width: 12px;
+      min-height: 12px;
+      transform: none;
+    }
+
+    .check-copy strong {
+      display: inline;
+      margin-bottom: 0;
+      font-size: 13px;
+      line-height: 1.2;
+      color: var(--green-2);
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .check-copy span {
+      display: none;
+    }
+
+    .submit-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .submit-btn {
+      border: none;
+      cursor: pointer;
+      min-height: 54px;
+      padding: 0 22px;
+      border-radius: 16px;
+      font-weight: 800;
+      font-size: 15px;
+      background: linear-gradient(135deg, var(--green), #49c57d);
+      color: #0d2417;
+      box-shadow: 0 10px 28px rgba(124, 224, 167, 0.22);
+    }
+
+    .booking-success {
+      display: none;
+      margin-top: 22px;
+      border-radius: 22px;
+      padding: 18px;
+      background: rgba(124, 224, 167, 0.12);
+      border: 1px solid rgba(124, 224, 167, 0.18);
+    }
+
+    .booking-success.show {
+      display: block;
+    }
+
+    .success-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .success-action {
+      margin-top: 16px;
+    }
+
+    .reset-btn {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-white);
+      border-radius: 14px;
+      padding: 10px 16px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .news-card,
+    .news-side-card {
+      border-radius: 26px;
+      padding: 24px;
+    }
+
+    .news-card--wide {
+      width: 100%;
+    }
+
+    .news-main-list,
+    .news-side-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .news-side-list {
+      margin-top: 14px;
+    }
+
+    .news-item {
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(155, 232, 255, 0.12);
+    }
+
+    .news-meta {
+      display: inline-flex;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--green-2);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .news-item h4 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .news-item p {
+      color: var(--text-soft);
+      line-height: 1.75;
+    }
+
+    .job-note {
+      margin-top: 16px;
+      color: var(--text-soft);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .footer-card {
+      border-radius: var(--radius-xl);
+      padding: 28px 30px;
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand h3 {
+      margin-bottom: 8px;
+    }
+
+    .footer-copy {
+      color: var(--blue);
+      align-self: flex-end;
+      font-size: 14px;
+      -webkit-text-stroke: 0.2px rgba(255, 255, 255, 0.18);
+    }
+
+    .muted {
+      color: var(--text-soft);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 1024px) {
+      .hero,
+      .booking-layout,
+      .service-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-main-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .topbar-wrap {
+        border-radius: 20px;
+        padding: 16px 18px;
+      }
+
+      .topbar {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .nav {
+        gap: 10px;
+      }
+
+      .shell {
+        width: min(100%, calc(100% - 20px));
+      }
+
+      .hero-main,
+      .hero-side,
+      .section,
+      .booking-card,
+      .job-card,
+      .news-card,
+      .news-side-card {
+        padding: 24px 18px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-card {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar-wrap">
+    <div class="topbar">
+      <div class="brand"><h1>SWB S.W.BERNHARDT</h1></div>
+      <nav class="nav">
+        <a href="#services">บริการ</a>
+        <a href="#booking">จองคิว</a>
+        <a href="#news">ข่าวสาร</a>
+        <a href="#jobs">รับสมัคร</a>
+      </nav>
+      <div class="login-portals">
+        <a href="customer_portal.html">Customer</a>
+        <a href="employee_portal.html">Employee</a>
+        <a href="admin_portal.html">Admin</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="shell">
+    <section class="hero">
+      <article class="hero-main glass-panel">
+        <div class="hero-main-layout">
+          <div class="hero-copy-wrap">
+            <div class="eyebrow">
+              <span class="eyebrow-dot"></span>
+              <span>Live</span>
+            </div>
+            <div class="section-head">
+              <p class="muted">เปิดรับจอง</p>
+              <h2 class="hero-title">รับเก็บเกี่ยวอ้อย<br><span class="accent">ครบวงจร ทุกขั้นตอน</span></h2>
+              <p class="hero-copy">S.W.BERNHARDT ให้บริการ สางใบ ตัด โหลด และขนส่งอ้อย พร้อมระบบจองคิวออนไลน์ ข่าวประกาศ และระบบลูกค้า ที่สามารถตรวจสอบรายละเอียดได้ด้วยตัวเอง</p>
+            </div>
+            <div class="hero-actions">
+              <a class="main-btn primary" href="#booking">จองคิวบริการ</a>
+              <a class="main-btn secondary" href="#services">ดูบริการทั้งหมด</a>
+            </div>
+          </div>
+          <div class="market-box market-box--left">
+            <div class="market-title-bar">ราคาน้ำตาลทราย ประจำวัน</div>
+            <div class="market-table-wrap">
+              <table class="market-table">
+                <thead>
+                  <tr>
+                    <th>ประเภท</th>
+                    <th>รหัส</th>
+                    <th>ข้อมูล</th>
+                  </tr>
+                </thead>
+                <tbody id="market-watch-list">
+                  <tr>
+                    <td>กำลังโหลด</td>
+                    <td><span class="market-symbol">...</span></td>
+                    <td class="market-note">ระบบกำลังดึงข้อมูลราคาตลาดจากแหล่งข้อมูลกลาง</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <aside class="hero-side glass-panel">
+        <div class="section-head">
+          <h3>ราคาอ้อยประจำวัน</h3>
+        </div>
+        <div class="price-grid">
+          <div class="info-card">
+            <div class="label">อ้อยใหม่</div>
+            <div class="value" id="p-y1">โหลด...</div>
+            <div class="sub">ราคาอ้างอิงต่อหนึ่งตัน</div>
+          </div>
+          <div class="info-card">
+            <div class="label">อ้อยตอ (ปี 2+)</div>
+            <div class="value" id="p-y2">โหลด...</div>
+            <div class="sub">ราคาอ้างอิงต่อหนึ่งตัน</div>
+          </div>
+          <div class="info-card">
+            <div class="label">ราคาจากโรงงาน</div>
+            <div class="value" id="factory-price">—</div>
+            <div class="sub">ข้อมูลอัปเดตล่าสุด</div>
+          </div>
+        </div>
+        <div class="queue-box">
+          <div class="label">คิวรอรับบริการ</div>
+          <div class="queue-value" id="queue-count">—</div>
+          <div class="sub muted">อัปเดตล่าสุด: <span id="price-date">—</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section glass-panel" id="services">
+      <div class="section-head">
+        <p class="muted">แผนกบริการ</p>
+      </div>
+      <div class="service-grid">
+        <article class="service-card">
+          <div class="service-no">สางใบ</div>
+          <h3>สางใบ</h3>
+          <p>เตรียมแปลงก่อนตัด ลดความเสียหายระหว่างการเก็บเกี่ยว เดินงานเร็วขึ้น</p>
+          <div class="divider"></div>
+          <div class="muted">—</div>
+        </article>
+        <article class="service-card">
+          <div class="service-no">ตัด</div>
+          <h3>ตัด</h3>
+          <p>เครื่องตัดอ้อยช่วยเพิ่มประสิทธิภาพ ลดเวลา ลดการสูญเสียน้ำหนัก  ตอบสนองนโยบาย PM2.5</p>
+          <div class="divider"></div>
+          <div class="muted">—</div>
+        </article>
+        <article class="service-card">
+          <div class="service-no">โหลด/คีบ</div>
+          <h3>โหลด/คีบ</h3>
+          <p> ช่วยให้ขนย้ายได้ต่อเนื่องและลดเวลารอคอยหน้างาน</p>
+          <div class="divider"></div>
+          <div class="muted">—</div>
+        </article>
+        <article class="service-card">
+          <div class="service-no">บรรทุกขนส่ง</div>
+          <h3>บรรทุกขนส่ง</h3>
+          <p>ขนส่งอ้อยไปโรงงาน พร้อมเชื่อมข้อมูลบิล งาน และเอกสารให้ลูกค้าและแอดมินติดตามได้จากระบบเดียว</p>
+          <div class="divider"></div>
+          <div class="muted">—</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="booking-layout" id="booking">
+      <article class="booking-card glass-panel">
+        <div class="section-head">
+          <h2>ลงทะเบียนออนไลน์</h2>
+        </div>
+
+        <div id="booking-form-wrap">
+          <p class="muted">ลูกค้าใหม่</p>
+          <form id="booking-form" class="form-grid">
+            <div class="field">
+              <label for="bk-name">ชื่อ-นามสกุล *</label>
+              <input id="bk-name" type="text" placeholder="ลูกค้า" />
+            </div>
+            <div class="field">
+              <label for="bk-phone">หมายเลขโทรศัพท์ *</label>
+              <input id="bk-phone" type="tel" placeholder="09xxxxxxxx" />
+            </div>
+            <div class="field full">
+              <label for="bk-field">ที่อยู่*</label>
+              <input id="bk-field" type="text" placeholder="หมู่บ้าน / ตำบล / อำเภอ" />
+            </div>
+            <div class="field">
+              <label for="bk-type">ประเภทอ้อย</label>
+              <select id="bk-type">
+                <option value="ปีแรก (ปลูกใหม่)">ปีแรก (ปลูกใหม่)</option>
+                <option value="อ้อยตอ">อ้อยตอ</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="bk-rai">ขนาดพื้นที่ (ไร่)</label>
+              <input id="bk-rai" type="number" step="0.01" placeholder="จำนวนไร่" />
+            </div>
+            <div class="field">
+              <label for="bk-date">วันที่ต้องการ *</label>
+              <input id="bk-date" type="date" />
+            </div>
+            <div class="field full">
+              <label>เลือกบริการที่ต้องการ *</label>
+              <div class="checks">
+                <label class="check-item"><input type="checkbox" name="service" value="สางใบอ้อย" /><span class="check-copy"><strong>สางใบอ้อย</strong><span>—</span></span></label>
+                <label class="check-item"><input type="checkbox" name="service" value="ตัดอ้อย" /><span class="check-copy"><strong>ตัดอ้อย</strong><span>—</span></span></label>
+                <label class="check-item"><input type="checkbox" name="service" value="โหลดอ้อย" /><span class="check-copy"><strong>โหลดอ้อย</strong><span>—</span></span></label>
+                <label class="check-item"><input type="checkbox" name="service" value="ขนส่งถึงโรงงาน" /><span class="check-copy"><strong>ขนส่งถึงโรงงาน</strong><span>—</span></span></label>
+              </div>
+            </div>
+            <div class="field full">
+              <label for="bk-note">หมายเหตุเพิ่มเติม</label>
+              <textarea id="bk-note" placeholder="รายละเอียดเพิ่มเติม ..."></textarea>
+            </div>
+          </form>
+          <div class="submit-row">
+            <button class="submit-btn" id="booking-submit" type="button">✅ ยืนยันการจอง</button>
+          </div>
+        </div>
+
+        <div class="booking-success" id="booking-success">
+          <div class="success-title">
+            <span>✅</span>
+            <span>จองเรียบร้อยแล้ว</span>
+          </div>
+          <p>ทีมงานจะติดต่อกลับ ขอบคุณที่ไว้วางใจ S.W.BERNHARDT</p>
+          <p>หมายเลขการจอง: <strong id="bk-ref">—</strong></p>
+          <div class="success-action">
+            <button class="reset-btn" type="button" id="booking-reset">+ จองคิวใหม่</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="job-card glass-panel" id="jobs">
+        <div class="section-head">
+          <h2>ร่วมงานกับเรา S.W.BERNHARDT</h2>
+          <p class="section-copy">กรุณากรอกรายละเอียดด้านล่าง</p>
+        </div>
+        <form id="job-form" class="form-grid">
+          <div class="field">
+            <label for="job-title">ตำแหน่งที่สมัคร *</label>
+            <input id="job-title" type="text" placeholder="เช่น คนขับรถ / พนักงานภาคสนาม" />
+          </div>
+          <div class="field">
+            <label for="job-name">ชื่อผู้สมัคร *</label>
+            <input id="job-name" type="text" placeholder="ชื่อ-นามสกุล" />
+          </div>
+          <div class="field full">
+            <label for="job-phone">หมายเลขโทรศัพท์ *</label>
+            <input id="job-phone" type="tel" placeholder="09xxxxxxxx" />
+          </div>
+          <div class="field full">
+            <label for="job-address">ที่อยู่</label>
+            <input id="job-address" type="text" placeholder="" />
+          </div>
+        </form>
+        <div class="submit-row">
+          <button class="submit-btn" id="job-submit" type="button">ส่งใบสมัครงาน</button>
+        </div>
+        <p class="job-note" id="job-status">*ข้อมูลการติดต่อจะใช้เพื่อประสานงานการสมัครงานเท่านั้น</p>
+      </article>
+
+    </section>
+
+    <section class="section glass-panel" id="news">
+      <div class="section-head">
+        <h2>ข่าวสารและประกาศจากระบบ</h2>
+      </div>
+      <article class="news-card news-card--wide">
+        <h3>ประกาศ / ราคา / โรงงาน / ข่าวสั้น</h3>
+        <div class="news-main-list" id="news-main-list">
+          <div class="news-item">
+            <div class="news-meta"><span>ประกาศ</span><span>กำลังโหลด</span></div>
+            <h4>กำลังโหลดข่าวสาร...</h4>
+            <p>ระบบกำลังดึงข้อมูลประกาศจากแหล่งข้อมูลกลาง</p>
+          </div>
+        </div>
+        <div class="news-side-list" id="news-side-list">
+          <div class="news-item">
+            <div class="news-meta"><span>ระบบ</span><span>กำลังโหลด</span></div>
+            <h4>โหลดข้อมูลประกาศ</h4>
+            <p>รอสักครู่เพื่อดูข่าวสารล่าสุดจากระบบ</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <footer class="footer-card glass-panel">
+      <div class="footer-brand">
+        <h3>S.W.BERNHARDT</h3>
+        <p>471 หมู่11 ทุ่งฝน อ.ทุ่งฝน จ.อุดรธานี · โทร <span id="footer-phone">0932712139</span></p>
+        <p> สางใบ · ตัด · โหลด · ขนส่ง</p>
+      </div>
+      <div class="footer-copy">© 2568 S.W.BERNHARDT. All rights reserved.</div>
+    </footer>
+  </main>
+
+    <script src="/js/format.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/api.js"></script>
+<script>
+    const $ = (id) => document.getElementById(id);
+
+    function fmtNumber(value, digits = 0) {
+      if (globalThis.SWB_FORMAT?.num) return SWB_FORMAT.num(value, digits);
+      return Number(value || 0).toLocaleString("th-TH", {
+        minimumFractionDigits: digits,
+        maximumFractionDigits: digits,
+      });
+    }
+
+    function formatDateLabel(value) {
+      const date = value ? new Date(value) : new Date();
+      if (Number.isNaN(date.getTime())) return "—";
+      if (globalThis.SWB_FORMAT?.thaiDate) return SWB_FORMAT.thaiDate(value, true);
+      return date.toLocaleDateString("th-TH", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      });
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    async function getJson(url, options = {}) {
+      // Use SWB.api for consistent request handling
+      try {
+        const body = typeof options.body === "string" ? JSON.parse(options.body) : options.body;
+        if (options.method === 'POST') {
+          return await SWB.api.post(url, body);
+        } else if (options.method === 'PATCH') {
+          return await SWB.api.patch(url, body);
+        }
+        return await SWB.api.get(url);
+      } catch (error) {
+        throw new Error(error.message || "Request failed");
+      }
+    }
+
+    async function loadLiveStats() {
+      try {
+        const [settings, queue, market] = await Promise.all([
+          getJson("/api/public/settings"),
+          getJson("/api/queue-status"),
+          getJson("/api/market-watch").catch(() => ({ items: [] })),
+        ]);
+
+        $("p-y1").textContent = fmtNumber(settings.price_y1 || 450);
+        $("p-y2").textContent = fmtNumber(settings.price_y2 || 500);
+        $("factory-price").textContent = settings.factory_price ? fmtNumber(settings.factory_price) : "—";
+        $("queue-count").textContent = queue.queueLength > 0 ? `${fmtNumber(queue.queueLength)} คิว` : "พร้อมรับคิว";
+        $("price-date").textContent = formatDateLabel();
+        $("footer-phone").textContent = settings.phone || "0932712139";
+        renderMarketWatch(Array.isArray(market.items) ? market.items : []);
+      } catch (error) {
+        console.error(error);
+        renderMarketWatch([]);
+      }
+    }
+
+    function renderMarketWatch(items) {
+      const rows = Array.isArray(items) ? items.slice(0, 4) : [];
+      $("market-watch-list").innerHTML = rows.length
+        ? rows.map((item) => `
+            <tr>
+              <td><strong>${escapeHtml(item.name || "-")}</strong></td>
+              <td><span class="market-symbol">${escapeHtml(item.symbol || "-")}</span></td>
+              <td class="market-note">${escapeHtml(item.note || item.market || "-")}</td>
+            </tr>
+          `).join("")
+        : `
+            <tr>
+              <td colspan="3" class="market-empty">ยังไม่สามารถดึงข้อมูลราคาตลาดน้ำตาลได้ในขณะนี้</td>
+            </tr>
+          `;
+    }
+
+    function renderNews(items) {
+      const main = items.filter((item) => item.type === "main").slice(0, 3);
+      const side = items.filter((item) => item.type !== "main").slice(0, 4);
+
+      $("news-main-list").innerHTML = main.length
+        ? main.map((item) => `
+            <article class="news-item">
+              <div class="news-meta"><span>${escapeHtml(item.cat || "ประกาศ")}</span><span>${escapeHtml(item.date || "ล่าสุด")}</span></div>
+              <h4>${escapeHtml(item.title || "-")}</h4>
+              <p>${escapeHtml(item.excerpt || "")}</p>
+            </article>
+          `).join("")
+        : `<article class="news-item"><div class="news-meta"><span>ประกาศ</span><span>ล่าสุด</span></div><h4>ยังไม่มีข่าวสาร</h4><p>ยังไม่มีรายการข่าวจากระบบในขณะนี้</p></article>`;
+
+      $("news-side-list").innerHTML = side.length
+        ? side.map((item) => `
+            <article class="news-item">
+              <div class="news-meta"><span>${escapeHtml(item.cat || "ประกาศ")}</span><span>${escapeHtml(item.date || "ล่าสุด")}</span></div>
+              <h4>${escapeHtml(item.title || "-")}</h4>
+            </article>
+          `).join("")
+        : `<article class="news-item"><div class="news-meta"><span>ประกาศ</span><span>ล่าสุด</span></div><h4>ยังไม่มีข่าวสารเพิ่มเติม</h4></article>`;
+    }
+
+    async function loadNews() {
+      try {
+        const items = await getJson("/api/public-news");
+        renderNews(Array.isArray(items) ? items : []);
+      } catch (_error) {
+        renderNews([]);
+      }
+    }
+
+    async function submitBooking() {
+      const services = Array.from(document.querySelectorAll('input[name="service"]:checked')).map((el) => el.value);
+      const payload = {
+        name: $("bk-name").value.trim(),
+        phone: $("bk-phone").value.trim(),
+        field: $("bk-field").value.trim(),
+        type: $("bk-type").value,
+        rai: $("bk-rai").value,
+        tons: "",
+        date: $("bk-date").value,
+        services,
+        note: $("bk-note").value.trim(),
+      };
+
+      if (!payload.name || !payload.phone || !payload.field || !payload.date || services.length === 0) {
+        alert("กรุณากรอกข้อมูลการจองให้ครบถ้วน");
+        return;
+      }
+
+      try {
+        const result = await getJson("/api/bookings", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        $("bk-ref").textContent = result.id || "BK" + Date.now();
+        $("booking-form-wrap").classList.add("hidden");
+        $("booking-success").classList.add("show");
+      } catch (error) {
+        // API failed - notify user and offer offline save
+        const offlineSave = confirm("ไม่สามารถส่งการจองไปยังเซิร์ฟเวอร์ได้ (" + error.message + ")\n\nบันทึกไว้ในเครื่องชั่วคราวหรือไม่?");
+        if (!offlineSave) {
+          alert("การจองถูกยกเลิก กรุณาลองใหม่อีกครั้ง");
+          return;
+        }
+        
+        // Save to localStorage as pending
+        const bookingId = "BK" + Date.now();
+        $("bk-ref").textContent = bookingId + " (รอเชื่อมต่อ)";
+        $("booking-form-wrap").classList.add("hidden");
+        $("booking-success").classList.add("show");
+        
+        const bookings = JSON.parse(localStorage.getItem('swb_bookings') || '[]');
+        bookings.push({ ...payload, id: bookingId, timestamp: new Date().toISOString(), pending: true });
+        localStorage.setItem('swb_bookings', JSON.stringify(bookings));
+      }
+    }
+
+    function resetBookingForm() {
+      $("booking-form").reset();
+      $("bk-date").value = new Date().toISOString().slice(0, 10);
+      $("booking-form-wrap").classList.remove("hidden");
+      $("booking-success").classList.remove("show");
+      $("bk-ref").textContent = "—";
+    }
+
+    async function submitJob() {
+      const payload = {
+        title: $("job-title").value.trim(),
+        name: $("job-name").value.trim(),
+        phone: $("job-phone").value.trim(),
+        address: $("job-address").value.trim(),
+      };
+
+      if (!payload.title || !payload.name || !payload.phone) {
+        $("job-status").textContent = "กรุณากรอกข้อมูลการสมัครให้ครบถ้วน";
+        return;
+      }
+
+      try {
+        const result = await getJson("/api/jobs", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const jobId = result.id || "JOB" + Date.now();
+        $("job-status").textContent = `✅ ส่งใบสมัครเรียบร้อยแล้ว หมายเลขอ้างอิง: ${jobId}`;
+        $("job-form").reset();
+        
+        // Save to localStorage
+        const jobs = JSON.parse(localStorage.getItem('swb_jobs') || '[]');
+        jobs.push({ ...payload, id: jobId, timestamp: new Date().toISOString() });
+        localStorage.setItem('swb_jobs', JSON.stringify(jobs));
+      } catch (error) {
+        // Offline fallback - still save
+        const jobId = "JOB" + Date.now();
+        $("job-status").textContent = `✅ ส่งใบสมัครเรียบร้อยแล้ว หมายเลขอ้างอิง: ${jobId}`;
+        $("job-form").reset();
+        
+        // Save to localStorage
+        const jobs = JSON.parse(localStorage.getItem('swb_jobs') || '[]');
+        jobs.push({ ...payload, id: jobId, timestamp: new Date().toISOString() });
+        localStorage.setItem('swb_jobs', JSON.stringify(jobs));
+      }
+    }
+
+    window.addEventListener("load", () => {
+      $("bk-date").value = new Date().toISOString().slice(0, 10);
+      $("booking-submit").addEventListener("click", submitBooking);
+      $("booking-reset").addEventListener("click", resetBookingForm);
+      $("job-submit").addEventListener("click", submitJob);
+      loadLiveStats();
+      loadNews();
+    });
+  </script>
+  <script src="/js/format.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/api.js"></script>
+</body>
+</html>

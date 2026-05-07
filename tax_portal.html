@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SWB Tax Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/emerald-matrix.css">
+  <style>
+    :root{--bg1:#102118;--panel:rgba(236,255,245,.14);--line:rgba(129,255,188,.18);--text:#eefdf4;--muted:#b7d7c6;--soft:#8db69d;--good:#83f7b4;--warn:#e8ff78;--danger:#ff8e8e;--shadow:0 22px 64px rgba(3,14,9,.34), 0 10px 26px rgba(3,14,9,.16);--blur:18px}
+    *{box-sizing:border-box} html,body{margin:0;height:100%}
+    body{font-family:"Inter","Noto Sans Thai",system-ui,sans-serif;color:var(--text);background:linear-gradient(rgba(0,18,20,.68),rgba(0,18,20,.88)),url('Carbon-Cycle.jpg') no-repeat center center fixed;background-size:cover;min-height:100vh}
+    .glass{background:linear-gradient(180deg,rgba(245,255,249,.20),rgba(245,255,249,.10));border:1px solid var(--line);box-shadow:var(--shadow);backdrop-filter:blur(var(--blur));-webkit-backdrop-filter:blur(var(--blur))}
+    .hidden{display:none !important}.shell{min-height:100vh;padding:28px}.login-wrap{min-height:100vh;display:grid;place-items:center;padding:28px 16px}.login-stack{width:min(420px,100%);display:grid;gap:16px}
+    .login-panel,.welcome-card{padding:22px;border-radius:30px}.welcome-card{text-align:center}.welcome-card h3{margin:0;font-size:24px}.welcome-text{margin-top:8px;color:#bff6ff;font-size:14px;font-weight:500}
+    .input-wrap{display:flex;align-items:center;gap:10px;padding:0 22px;height:60px;border-radius:999px;background:linear-gradient(180deg,rgba(230,246,255,.16),rgba(160,210,235,.07));box-shadow:inset rgba(255,255,255,.12) 0 1px 0}.field{width:100%}input,select,textarea{width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(152,222,255,.22);outline:0;color:var(--text);font-size:14px;font-family:inherit;border-radius:18px;padding:14px 16px} .input-wrap input{background:transparent;border:0;padding:0}
+    .btn,.mini-btn{border:0;cursor:pointer;font-family:inherit}.btn{color:#fff;font-weight:700;background:linear-gradient(90deg,rgba(58,224,255,.96),rgba(72,126,255,.96));box-shadow:rgba(93,218,255,.34) 0 0 18px;height:58px;border-radius:999px;font-size:18px;width:100%}
+    .mini-btn{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.08);color:var(--text);height:34px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:700}
+    .mini-btn.good{color:#bbffd4}.mini-btn.danger{color:#ffd2d2}
+    .app{display:grid;gap:20px}.topbar{border-radius:30px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px}.topbar h1{margin:0;font-size:30px}.topbar p{margin:4px 0 0;color:var(--muted);font-size:14px}
+    .panel{border-radius:30px;padding:22px}.cards-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.stat{border-radius:22px;padding:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10)}.stat .label{font-size:12px;color:var(--soft);margin-bottom:8px}.stat .value{font-size:24px;font-weight:800}
+    .section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}.section-title h2{margin:0;font-size:18px}.section-title p{margin:6px 0 0;color:var(--muted);font-size:14px}
+    .table-wrap{overflow:auto;border-radius:24px;border:1px solid rgba(255,255,255,.10)} table{width:100%;border-collapse:collapse;min-width:840px} th,td{padding:16px 14px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08)} th{font-size:13px;color:#b6c8de;text-transform:uppercase;background:rgba(255,255,255,.04)} td{font-size:14px;color:#ecf5ff}
+    .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field.full{grid-column:1 / -1}.list{display:flex;flex-direction:column;gap:12px}.list-item{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10)}.tag{padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(255,255,255,.08)} .tag.ok{color:#093;background:rgba(126,240,178,.14)}
+    .toolbar,.table-actions,.settings-actions,.modal-actions{display:flex;gap:10px;flex-wrap:wrap}.notice,.toast{padding:14px 16px;border-radius:18px;border:1px solid rgba(255,255,255,.12)} .notice{background:rgba(255,216,107,.10);color:#fff2bd;font-size:14px}.toast{background:rgba(14,28,20,.92)} .toast-wrap{position:fixed;right:20px;bottom:20px;display:grid;gap:10px;z-index:50;width:min(420px,calc(100vw - 32px))}
+    .modal-backdrop{position:fixed;inset:0;background:rgba(2,10,6,.62);display:grid;place-items:center;padding:18px;z-index:40}.modal-card{width:min(880px,100%);max-height:calc(100vh - 36px);overflow:auto;border-radius:30px;padding:22px}.modal-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}.modal-head h3{margin:0;font-size:24px}
+    .error{min-height:22px;color:#ffd0d7;font-size:14px;margin-top:12px;text-align:center}.empty{padding:42px 18px;text-align:center;color:var(--muted)}
+    @media (max-width: 980px){.cards-2,.stats,.form-grid{grid-template-columns:1fr}.shell{padding:16px}.topbar{flex-direction:column;align-items:flex-start}}
+  </style>
+</head>
+<body data-auth-role="admin">
+  <div class="shell">
+    <section id="loginView" class="login-wrap">
+      <div class="login-stack">
+        <div class="welcome-card glass"><h3>S.W.BERNHARDT</h3><div class="welcome-text">Tax Portal</div></div>
+        <div class="login-panel glass">
+          <div class="field"><div class="input-wrap"><input id="adminUser" type="text" placeholder="admin" autocomplete="username"></div></div>
+          <div class="field"><div class="input-wrap"><input id="adminPass" type="password" placeholder="กรอกรหัสผ่าน" autocomplete="current-password"></div></div>
+          <button class="btn" id="loginBtn">Sign In</button>
+          <div id="loginError" class="error"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="appView" class="app hidden">
+      <header class="topbar glass">
+        <div>
+          <h1>Tax Portal</h1>
+          <p>ระบบภาษีแยกจากหน้าแอดมินหลัก</p>
+        </div>
+        <div class="toolbar">
+          <button class="mini-btn" id="backAdminBtn" type="button">กลับหน้าแอดมิน</button>
+          <button class="mini-btn" id="refreshBtn" type="button">รีเฟรช</button>
+          <button class="mini-btn danger" id="logoutBtn" type="button">Logout</button>
+        </div>
+      </header>
+
+      <div id="appNotice" class="notice hidden"></div>
+
+      <section class="panel glass">
+        <div class="section-title"><div><h2>ภาษีหัก ณ ที่จ่าย</h2><p>สำหรับกิจการที่ยังไม่จด VAT แต่ต้องจัดการ WHT และรายงาน ภ.ง.ด.3 / ภ.ง.ด.53</p></div><button class="mini-btn good" type="button" id="addWhtBtn">+ เพิ่มรายการภาษี</button></div>
+        <div class="cards-2">
+          <div class="glass" style="border-radius:24px;padding:18px">
+            <div class="section-title"><div><h2 style="font-size:18px">ตั้งค่าภาษี</h2><p>กำหนดเลขผู้เสียภาษีและหมวดหัก ณ ที่จ่ายที่ใช้จริง</p></div></div>
+            <form id="taxSettingsForm">
+              <div class="form-grid">
+                <div class="field"><label for="taxEnabled">เปิดใช้ระบบภาษี</label><select id="taxEnabled"><option value="true">มีภาษี</option><option value="false">ไม่มีภาษี</option></select></div>
+                <div class="field"><label for="taxCompanyTaxId">เลขผู้เสียภาษี</label><input id="taxCompanyTaxId" /></div>
+                <div class="field"><label for="taxVatRegistered">สถานะ VAT</label><select id="taxVatRegistered"><option value="false">ยังไม่จด VAT</option><option value="true">จด VAT แล้ว</option></select></div>
+                <div class="field"><label for="taxVatNo">เลข VAT</label><input id="taxVatNo" placeholder="ระบุเองภายหลังได้" /></div>
+              </div>
+              <div class="section-title" style="margin:14px 0 10px"><div><h2 style="font-size:18px">หมวด WHT</h2><p>ตั้งประเภทงานและอัตราหักที่ใช้จริง</p></div><button class="mini-btn" type="button" id="addWhtRateBtn">+ เพิ่มหมวดภาษี</button></div>
+              <div class="list" id="whtRateList"></div>
+              <div class="settings-actions" style="margin-top:16px"><button class="mini-btn good" type="submit">บันทึกตั้งค่าภาษี</button></div>
+            </form>
+          </div>
+          <div class="glass" style="border-radius:24px;padding:18px">
+            <div class="section-title"><div><h2 style="font-size:18px">สรุปรายเดือน</h2><p>ภ.ง.ด.3 / ภ.ง.ด.53 ของเดือนที่เลือก</p></div></div>
+            <div class="form-grid">
+              <div class="field"><label for="whtMonthPeriod">เดือน</label><input id="whtMonthPeriod" type="month" /></div>
+              <div class="field" style="display:flex;align-items:flex-end;gap:10px"><button class="mini-btn" type="button" id="reloadWhtBtn">โหลดรายงาน</button><button class="mini-btn good" type="button" id="downloadWhtBtn">โหลดไฟล์</button></div>
+            </div>
+            <div class="stats" style="margin-top:16px">
+              <div class="stat"><div class="label">ยอดก่อนหัก</div><div class="value" id="whtGrossTotal">0.00</div></div>
+              <div class="stat"><div class="label">ภาษีที่หัก</div><div class="value" id="whtTaxTotal">0.00</div></div>
+              <div class="stat"><div class="label">ยอดจ่ายจริง</div><div class="value" id="whtNetTotal">0.00</div></div>
+            </div>
+            <div class="list" id="whtSummaryList" style="margin-top:16px"></div>
+          </div>
+        </div>
+        <div class="cards-2" style="margin-top:18px">
+          <div class="glass" style="border-radius:24px;padding:18px">
+            <div class="section-title"><div><h2 style="font-size:18px">รายการภาษีประจำเดือน</h2><p>ใช้ทำรายงานหัก ณ ที่จ่ายออก</p></div></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>วันที่</th><th>ผู้รับเงิน</th><th>ประเภท</th><th>แบบยื่น</th><th class="num">ก่อนหัก</th><th class="num">ภาษีหัก</th><th class="num">จัดการ</th></tr></thead>
+                <tbody id="whtBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="glass" style="border-radius:24px;padding:18px">
+            <div class="section-title"><div><h2 style="font-size:18px">สรุปรายปี</h2><p>รวมยอดหัก ณ ที่จ่ายแต่ละเดือน</p></div></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>เดือน</th><th class="num">ก่อนหัก</th><th class="num">ภาษีหัก</th><th class="num">จ่ายจริง</th></tr></thead>
+                <tbody id="whtYearlyBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </div>
+
+  <div id="modalHost"></div>
+  <div id="toastWrap" class="toast-wrap"></div>
+
+    <script src="/js/format.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/api.js"></script>
+<script>
+    const state = {
+      token: localStorage.getItem('swb_admin_token') || '',
+      username: localStorage.getItem('swb_admin_user') || '',
+      settings: {},
+      whtSummary: { year: new Date().getFullYear(), month: new Date().getMonth() + 1, totals: { gross_amount: 0, wht_amount: 0, net_amount: 0 }, items: [], by_form: [], by_category: [], yearly: [] }
+    };
+    const DEFAULT_TAX_PROFILE = {
+      tax_enabled: true,
+      company_tax_id: '',
+      vat_registered: false,
+      vat_no: '',
+      wht_categories: [
+        { name: 'เช่าซื้อรถ', rate: 0, default_payee_type: 'company', form_type: 'none' },
+        { name: 'ค่าเช่าที่ดิน', rate: 5, default_payee_type: 'company', form_type: 'pnd53' },
+        { name: 'ค่าซ่อมรถ/บริการอู่', rate: 3, default_payee_type: 'company', form_type: 'pnd53' },
+        { name: 'ประกันวินาศภัย/ประกันรถ/สุขภาพ', rate: 1, default_payee_type: 'company', form_type: 'pnd53' },
+        { name: 'ประกันชีวิต/อุบัติเหตุส่วนบุคคล', rate: 0, default_payee_type: 'company', form_type: 'none' }
+      ]
+    };
+    const $ = (id) => document.getElementById(id);
+    const fmtMoney = (n) => globalThis.SWB_FORMAT?.money ? SWB_FORMAT.money(n) : Number(n || 0).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const fmtNum = (n) => Number(n || 0).toLocaleString('th-TH', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+    const fmtDate = (d) => globalThis.SWB_FORMAT?.thaiDate ? SWB_FORMAT.thaiDate(d) : (!d ? '-' : (isNaN(new Date(d)) ? d : new Date(d).toLocaleDateString('th-TH')));
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (m) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    const toInputDate = (d) => !d ? '' : new Date(d).toISOString().slice(0, 10);
+
+    function showToast(message) {
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.textContent = message;
+      $('toastWrap').appendChild(toast);
+      setTimeout(() => toast.remove(), 3200);
+    }
+
+    function setNotice(message, level = 'warn') {
+      const el = $('appNotice');
+      if (!message) { el.classList.add('hidden'); el.textContent = ''; return; }
+      el.classList.remove('hidden');
+      el.textContent = message;
+      el.style.background = level === 'danger' ? 'rgba(255,142,142,.10)' : 'rgba(255,216,107,.10)';
+    }
+
+    async function api(path, options = {}) {
+      const headers = { ...(options.headers || {}) };
+      if (state.token) headers.Authorization = 'Bearer ' + state.token;
+      if (options.body && !headers['Content-Type']) headers['Content-Type'] = 'application/json';
+      const res = await fetch(path, { ...options, headers, body: options.body && typeof options.body !== 'string' ? JSON.stringify(options.body) : options.body });
+      const text = await res.text();
+      let data; try { data = text ? JSON.parse(text) : null; } catch { data = text; }
+      if (!res.ok) throw new Error((data && (data.error || data.message)) || text || 'Request failed');
+      return data;
+    }
+
+    function getTaxProfile() {
+      try {
+        const parsed = JSON.parse(state.settings.tax_profile_json || '{}');
+        return { ...DEFAULT_TAX_PROFILE, ...parsed, wht_categories: Array.isArray(parsed.wht_categories) && parsed.wht_categories.length ? parsed.wht_categories : DEFAULT_TAX_PROFILE.wht_categories.map((row) => ({ ...row })) };
+      } catch {
+        return { ...DEFAULT_TAX_PROFILE, wht_categories: DEFAULT_TAX_PROFILE.wht_categories.map((row) => ({ ...row })) };
+      }
+    }
+
+    function taxCategoryOptions(selectedValue = '') {
+      return getTaxProfile().wht_categories.map((row) => `<option value="${esc(row.name || '')}" ${String(row.name || '') === String(selectedValue || '') ? 'selected' : ''}>${esc(row.name || '')}</option>`).join('');
+    }
+
+    function renderWhtRateList() {
+      const categories = getTaxProfile().wht_categories || [];
+      $('whtRateList').innerHTML = categories.map((row, idx) => `
+        <div class="list-item">
+          <div style="flex:1;display:grid;grid-template-columns:1.4fr 120px 140px 120px;gap:10px">
+            <input data-wht-name="${idx}" value="${esc(row.name || '')}" placeholder="ประเภทภาษี" />
+            <input data-wht-rate="${idx}" type="number" step="0.01" value="${esc(row.rate || 0)}" placeholder="%" />
+            <select data-wht-payee="${idx}"><option value="company" ${String(row.default_payee_type || 'company') === 'company' ? 'selected' : ''}>นิติบุคคล</option><option value="individual" ${String(row.default_payee_type || '') === 'individual' ? 'selected' : ''}>บุคคลธรรมดา</option></select>
+            <select data-wht-form="${idx}"><option value="none" ${String(row.form_type || 'none') === 'none' ? 'selected' : ''}>ไม่ยื่น</option><option value="pnd3" ${String(row.form_type || '') === 'pnd3' ? 'selected' : ''}>ภ.ง.ด.3</option><option value="pnd53" ${String(row.form_type || '') === 'pnd53' ? 'selected' : ''}>ภ.ง.ด.53</option></select>
+          </div>
+          <button class="mini-btn danger" type="button" onclick="removeWhtRate(${idx})">ลบ</button>
+        </div>`).join('');
+    }
+
+    function renderTax() {
+      const profile = getTaxProfile();
+      $('taxEnabled').value = String(profile.tax_enabled !== false);
+      $('taxCompanyTaxId').value = profile.company_tax_id || '';
+      $('taxVatRegistered').value = String(!!profile.vat_registered);
+      $('taxVatNo').value = profile.vat_no || '';
+      renderWhtRateList();
+      const summary = state.whtSummary || {};
+      const totals = summary.totals || {};
+      $('whtMonthPeriod').value = `${summary.year || new Date().getFullYear()}-${String(summary.month || (new Date().getMonth() + 1)).padStart(2, '0')}`;
+      $('whtGrossTotal').textContent = fmtMoney(totals.gross_amount || 0);
+      $('whtTaxTotal').textContent = fmtMoney(totals.wht_amount || 0);
+      $('whtNetTotal').textContent = fmtMoney(totals.net_amount || 0);
+      $('whtSummaryList').innerHTML = (summary.by_form || []).length ? summary.by_form.map((row) => `<div class="list-item"><div><div style="font-weight:700">${row.form_type === 'pnd3' ? 'ภ.ง.ด.3' : row.form_type === 'pnd53' ? 'ภ.ง.ด.53' : 'ไม่ยื่น'}</div><div class="muted">${fmtNum(row.item_count)} รายการ</div></div><div class="tag ok">${fmtMoney(row.wht_amount)}</div></div>`).join('') : '<div class="empty">ยังไม่มีรายการภาษีในเดือนนี้</div>';
+      $('whtBody').innerHTML = (summary.items || []).length ? summary.items.map((row) => `<tr><td>${fmtDate(row.transaction_date)}</td><td>${esc(row.payee_name || '-')}</td><td>${esc(row.category || '-')}</td><td>${esc(row.form_type || 'none')}</td><td class="num">${fmtMoney(row.gross_amount)}</td><td class="num">${fmtMoney(row.wht_amount)}</td><td class="num"><div class="table-actions"><button class="mini-btn" type="button" onclick="editWht('${esc(row.id || '')}')">แก้ไข</button><button class="mini-btn danger" type="button" onclick="deleteWht('${esc(row.id || '')}')">ลบ</button></div></td></tr>`).join('') : '<tr><td colspan="7"><div class="empty">ยังไม่มีรายการหัก ณ ที่จ่าย</div></td></tr>';
+      $('whtYearlyBody').innerHTML = (summary.yearly || []).length ? summary.yearly.map((row) => `<tr><td>${esc(row.period_key || '-')}</td><td class="num">${fmtMoney(row.gross_amount)}</td><td class="num">${fmtMoney(row.wht_amount)}</td><td class="num">${fmtMoney(row.net_amount)}</td></tr>`).join('') : '<tr><td colspan="4"><div class="empty">ยังไม่มีสรุปรายปี</div></td></tr>';
+      if (profile.tax_enabled === false) setNotice('ระบบภาษีถูกปิดอยู่จากการตั้งค่าในแอดมิน', 'danger'); else setNotice('');
+    }
+
+    async function loadAll() {
+      const year = (($('whtMonthPeriod')?.value || new Date().toISOString().slice(0,7)).split('-')[0]);
+      const month = (($('whtMonthPeriod')?.value || new Date().toISOString().slice(0,7)).split('-')[1]);
+      const [settings, whtSummary] = await Promise.all([
+        api('/api/settings'),
+        api(`/api/wht-reports/summary?year=${encodeURIComponent(year)}&month=${encodeURIComponent(month)}`)
+      ]);
+      state.settings = settings || {};
+      state.whtSummary = whtSummary || state.whtSummary;
+      renderTax();
+    }
+
+    function openModal({ title, formHtml, onSubmit }) {
+      $('modalHost').innerHTML = `<div class="modal-backdrop"><div class="modal-card glass"><div class="modal-head"><h3>${esc(title)}</h3><button class="mini-btn" type="button" id="modalCloseBtn">ปิด</button></div><form id="modalForm">${formHtml}<div class="modal-actions"><button class="mini-btn" type="button" id="modalCancelBtn">ยกเลิก</button><button class="mini-btn good" type="submit">บันทึก</button></div></form></div></div>`;
+      $('modalCloseBtn').onclick = () => $('modalHost').innerHTML = '';
+      $('modalCancelBtn').onclick = () => $('modalHost').innerHTML = '';
+      $('modalForm').addEventListener('submit', async (e) => { e.preventDefault(); await onSubmit(new FormData(e.currentTarget)); });
+    }
+
+    function bindWhtCategoryAutofill(root) {
+      const category = root.querySelector('[name="category"]');
+      const payeeType = root.querySelector('[name="payee_type"]');
+      const rate = root.querySelector('[name="wht_rate"]');
+      const formType = root.querySelector('[name="form_type"]');
+      if (!category || !payeeType || !rate || !formType) return;
+      category.addEventListener('change', () => {
+        const hit = getTaxProfile().wht_categories.find((row) => row.name === category.value);
+        if (!hit) return;
+        rate.value = hit.rate ?? 0;
+        payeeType.value = hit.default_payee_type || 'company';
+        formType.value = hit.form_type || (payeeType.value === 'individual' ? 'pnd3' : 'pnd53');
+      });
+    }
+
+    async function saveTaxSettings(event) {
+      event.preventDefault();
+      const profile = {
+        ...getTaxProfile(),
+        tax_enabled: $('taxEnabled').value === 'true',
+        company_tax_id: $('taxCompanyTaxId').value.trim(),
+        vat_registered: $('taxVatRegistered').value === 'true',
+        vat_no: $('taxVatNo').value.trim(),
+        wht_categories: Array.from(document.querySelectorAll('[data-wht-name]')).map((input, idx) => ({
+          name: input.value.trim(),
+          rate: Number(document.querySelector(`[data-wht-rate="${idx}"]`)?.value || 0),
+          default_payee_type: document.querySelector(`[data-wht-payee="${idx}"]`)?.value || 'company',
+          form_type: document.querySelector(`[data-wht-form="${idx}"]`)?.value || 'none'
+        })).filter((row) => row.name)
+      };
+      await api('/api/settings', { method: 'PUT', body: { ...state.settings, tax_profile_json: JSON.stringify(profile), admin_pass: '' } });
+      showToast('บันทึกตั้งค่าภาษีแล้ว');
+      await loadAll();
+    }
+
+    function downloadWhtSummary() {
+      const payload = JSON.stringify(state.whtSummary || {}, null, 2);
+      const blob = new Blob([payload], { type: 'application/json;charset=utf-8' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `wht-summary-${state.whtSummary.period_key || 'report'}.json`;
+      document.body.appendChild(link); link.click(); link.remove();
+    }
+
+    window.removeWhtRate = function(index) {
+      const profile = getTaxProfile();
+      profile.wht_categories.splice(index, 1);
+      state.settings.tax_profile_json = JSON.stringify(profile);
+      renderWhtRateList();
+    };
+
+    window.addWht = function() {
+      openModal({
+        title: 'เพิ่มรายการหัก ณ ที่จ่าย',
+        formHtml: `<div class="form-grid">
+          <div class="field"><label>วันที่</label><input name="transaction_date" type="date" value="${esc(toInputDate(new Date()))}" /></div>
+          <div class="field"><label>ผู้รับเงิน</label><input name="payee_name" /></div>
+          <div class="field"><label>เลขผู้เสียภาษีผู้รับเงิน</label><input name="payee_tax_id" /></div>
+          <div class="field"><label>ประเภทผู้รับเงิน</label><select name="payee_type"><option value="company">นิติบุคคล</option><option value="individual">บุคคลธรรมดา</option></select></div>
+          <div class="field"><label>หมวดภาษี</label><select name="category">${taxCategoryOptions()}</select></div>
+          <div class="field"><label>แบบยื่น</label><select name="form_type"><option value="none">ไม่ยื่น</option><option value="pnd3">ภ.ง.ด.3</option><option value="pnd53">ภ.ง.ด.53</option></select></div>
+          <div class="field"><label>ยอดก่อนหัก</label><input name="gross_amount" type="number" step="0.01" value="0" /></div>
+          <div class="field"><label>อัตราหัก (%)</label><input name="wht_rate" type="number" step="0.01" value="0" /></div>
+          <div class="field"><label>ภาษีที่หัก</label><input name="wht_amount" type="number" step="0.01" value="0" /></div>
+          <div class="field"><label>ยอดจ่ายจริง</label><input name="net_amount" type="number" step="0.01" value="0" /></div>
+          <div class="field full"><label>หมายเหตุ</label><textarea name="note"></textarea></div></div>`,
+        onSubmit: async (fd) => { await api('/api/wht-transactions', { method: 'POST', body: Object.fromEntries(fd.entries()) }); $('modalHost').innerHTML=''; await loadAll(); showToast('เพิ่มรายการภาษีแล้ว'); }
+      });
+      const form = $('modalForm'); bindWhtCategoryAutofill(form); form?.querySelector('[name="category"]')?.dispatchEvent(new Event('change'));
+    };
+
+    window.editWht = async function(id) {
+      const item = (state.whtSummary.items || []).find((row) => row.id === id);
+      if (!item) return;
+      openModal({
+        title: `แก้ไขภาษี ${item.id}`,
+        formHtml: `<div class="form-grid">
+          <div class="field"><label>วันที่</label><input name="transaction_date" type="date" value="${esc(toInputDate(item.transaction_date))}" /></div>
+          <div class="field"><label>ผู้รับเงิน</label><input name="payee_name" value="${esc(item.payee_name || '')}" /></div>
+          <div class="field"><label>เลขผู้เสียภาษีผู้รับเงิน</label><input name="payee_tax_id" value="${esc(item.payee_tax_id || '')}" /></div>
+          <div class="field"><label>ประเภทผู้รับเงิน</label><select name="payee_type"><option value="company" ${String(item.payee_type || 'company') === 'company' ? 'selected' : ''}>นิติบุคคล</option><option value="individual" ${String(item.payee_type || '') === 'individual' ? 'selected' : ''}>บุคคลธรรมดา</option></select></div>
+          <div class="field"><label>หมวดภาษี</label><select name="category">${taxCategoryOptions(item.category || '')}</select></div>
+          <div class="field"><label>แบบยื่น</label><select name="form_type"><option value="none" ${String(item.form_type || 'none') === 'none' ? 'selected' : ''}>ไม่ยื่น</option><option value="pnd3" ${String(item.form_type || '') === 'pnd3' ? 'selected' : ''}>ภ.ง.ด.3</option><option value="pnd53" ${String(item.form_type || '') === 'pnd53' ? 'selected' : ''}>ภ.ง.ด.53</option></select></div>
+          <div class="field"><label>ยอดก่อนหัก</label><input name="gross_amount" type="number" step="0.01" value="${esc(item.gross_amount || '')}" /></div>
+          <div class="field"><label>อัตราหัก (%)</label><input name="wht_rate" type="number" step="0.01" value="${esc(item.wht_rate || '')}" /></div>
+          <div class="field"><label>ภาษีที่หัก</label><input name="wht_amount" type="number" step="0.01" value="${esc(item.wht_amount || '')}" /></div>
+          <div class="field"><label>ยอดจ่ายจริง</label><input name="net_amount" type="number" step="0.01" value="${esc(item.net_amount || '')}" /></div>
+          <div class="field full"><label>หมายเหตุ</label><textarea name="note">${esc(item.note || '')}</textarea></div></div>`,
+        onSubmit: async (fd) => { await api(`/api/wht-transactions/${encodeURIComponent(id)}`, { method: 'PUT', body: Object.fromEntries(fd.entries()) }); $('modalHost').innerHTML=''; await loadAll(); showToast('บันทึกรายการภาษีแล้ว'); }
+      });
+      bindWhtCategoryAutofill($('modalForm'));
+    };
+
+    window.deleteWht = async function(id) {
+      if (!window.confirm('ลบรายการภาษีนี้ใช่หรือไม่')) return;
+      await api(`/api/wht-transactions/${encodeURIComponent(id)}`, { method: 'DELETE' });
+      await loadAll();
+      showToast('ลบรายการภาษีแล้ว');
+    };
+
+    async function doLogin() {
+      $('loginError').textContent = '';
+      const username = $('adminUser').value.trim();
+      const password = $('adminPass').value.trim();
+      if (!username || !password) { $('loginError').textContent = 'กรุณากรอกชื่อผู้ใช้และรหัสผ่าน'; return; }
+      try {
+        const data = await api('/api/auth/admin', { method: 'POST', body: { username, password } });
+        state.token = data.token || '';
+        state.username = data.username || username;
+        localStorage.setItem('swb_admin_token', state.token);
+        localStorage.setItem('swb_admin_user', state.username);
+        $('loginView').classList.add('hidden'); $('appView').classList.remove('hidden');
+        await loadAll();
+      } catch (e) { $('loginError').textContent = e.message || 'เข้าสู่ระบบไม่สำเร็จ'; }
+    }
+
+    function logout() {
+      localStorage.removeItem('swb_admin_token');
+      localStorage.removeItem('swb_admin_user');
+      state.token = '';
+      window.location.href = 'index.html';
+    }
+
+    $('loginBtn').addEventListener('click', doLogin);
+    $('adminPass').addEventListener('keydown', (e) => { if (e.key === 'Enter') doLogin(); });
+    $('logoutBtn').addEventListener('click', logout);
+    $('backAdminBtn').addEventListener('click', () => window.location.href = 'admin_portal.html');
+    $('refreshBtn').addEventListener('click', () => loadAll().catch((err) => showToast(err.message || 'รีเฟรชไม่สำเร็จ')));
+    $('reloadWhtBtn').addEventListener('click', () => loadAll().catch((err) => showToast(err.message || 'โหลดรายงานไม่สำเร็จ')));
+    $('downloadWhtBtn').addEventListener('click', downloadWhtSummary);
+    $('addWhtBtn').addEventListener('click', addWht);
+    $('addWhtRateBtn').addEventListener('click', () => { const profile = getTaxProfile(); profile.wht_categories.push({ name:'', rate:0, default_payee_type:'company', form_type:'none' }); state.settings.tax_profile_json = JSON.stringify(profile); renderWhtRateList(); });
+    $('taxSettingsForm').addEventListener('submit', (e) => saveTaxSettings(e).catch((err) => showToast(err.message || 'บันทึกภาษีไม่สำเร็จ')));
+
+    if (state.token) {
+      $('loginView').classList.add('hidden');
+      $('appView').classList.remove('hidden');
+      loadAll().catch(() => logout());
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+project_id = "fenbmawubzarigbztrot"
+
+[api]
+port = 54321
+external_url = "https://fenbmawubzarigbztrot.supabase.co"
+
+[db]
+port = 54322
+
+[auth]
+site_url = "https://swbernhardt.uk"

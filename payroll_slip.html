@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>สลิปเงินเดือน - S.W.BERNHARDT</title>
+  <style>
+    :root{
+      --paper:#fff;
+      --ink:#003366;
+      --primary:#003366;
+      --primary-soft:#1a4d80;
+      --muted:#4a6fa5;
+      --line:#b8d4e8;
+      --soft:#e6f0f7;
+      --brand:#003366;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Tahoma,"Noto Sans Thai",system-ui,sans-serif;background:#eef3ef;color:var(--ink);padding:24px}
+    .toolbar{max-width:920px;margin:0 auto 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .toolbar-actions{display:flex;gap:10px;flex-wrap:wrap}
+    .btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:12px 16px;cursor:pointer;font-weight:700}
+    .btn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+    .sheet{max-width:920px;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 18px 48px rgba(0,0,0,.08);position:relative;}
+    .head{padding:28px 32px;background:linear-gradient(135deg,#f8fcf9,#eef7f1);border-bottom:1px solid var(--line);display:grid;grid-template-columns:1.2fr .8fr;gap:18px;position:relative;z-index:1;}
+    .head h1{margin:0 0 8px;font-size:28px;color:var(--brand)}
+    .meta{text-align:right}
+    .section{padding:24px 32px;position:relative;z-index:1;}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+    .cell{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+    .label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:0 0 6px}
+    .value{font-size:16px;font-weight:700;word-break:break-word}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:13px 10px;border-bottom:1px solid var(--line);text-align:left}
+    th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+    .r{text-align:right}
+    .note{white-space:pre-wrap;line-height:1.7}
+    .state{max-width:920px;margin:42px auto;text-align:center;color:var(--muted)}
+    @media (max-width:760px){body{padding:14px}.head,.grid{grid-template-columns:1fr}.section,.head{padding:20px}.meta{text-align:left}}
+    @media print{body{background:#fff;padding:0}.toolbar{display:none}.sheet{max-width:none;border:0;border-radius:0;box-shadow:none}@page{size:A4;margin:12mm}}
+    .watermark {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-30deg);
+      font-size: 80px;
+      font-weight: bold;
+      color: rgba(0, 51, 102, 0.03);
+      white-space: nowrap;
+      pointer-events: none;
+      text-align: center;
+      z-index: 0;
+      width: 140%;
+    }
+    .summary-box {
+      display: flex;
+      justify-content: flex-end;
+      gap: 20px;
+      margin-top: 20px;
+      padding: 16px;
+      background: var(--soft);
+      border-radius: 12px;
+    }
+    .summary-item { text-align: right; }
+    .summary-item .label { font-size: 11px; color: var(--muted); }
+    .summary-item .value { font-size: 20px; font-weight: 800; }
+    .summary-item.total { color: var(--primary); }
+    .footer { margin-top: 30px; padding-top: 20px; border-top: 1px dashed var(--line); text-align: center; position:relative; z-index:1; }
+    .sign-box { display: inline-block; width: 200px; text-align: center; margin: 0 20px; }
+    .sign-line { border-top: 1px solid var(--ink); margin-top: 40px; padding-top: 8px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <strong>สลิปเงินเดือน / Payroll Slip</strong>
+    <div class="toolbar-actions">
+      <button class="btn" type="button" onclick="history.back()">ย้อนกลับ</button>
+      <button class="btn primary" type="button" onclick="window.print()">พิมพ์สลิป</button>
+    </div>
+  </div>
+  <div id="state" class="state">กำลังโหลดข้อมูล...</div>
+  <div id="sheet" class="sheet" hidden>
+    <div class="watermark">S.W.BERNHARDT<br>S.W.B.</div>
+  </div>
+    <script src="/js/format.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/api.js"></script>
+<script>
+    const q = new URLSearchParams(window.location.search);
+    const wageId = q.get('id');
+    const roleHint = q.get('role') || '';
+    const tokenEmployee = roleHint === 'admin' ? '' : (localStorage.getItem('swb_emp_token') || '');
+    const tokenAdmin = roleHint === 'employee' ? '' : (localStorage.getItem('swb_admin_token') || localStorage.getItem('swb_token') || '');
+    const escapeHtml = (v) => String(v ?? '').replace(/[&<>"']/g, (m) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    const fmtMoney = (n) => globalThis.SWB_FORMAT?.money ? SWB_FORMAT.money(n) : Number(n || 0).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const fmtDate = (d) => {
+      if (!d) return '-';
+      const x = new Date(d);
+      return globalThis.SWB_FORMAT?.thaiDate ? SWB_FORMAT.thaiDate(d) : (Number.isNaN(x.getTime()) ? String(d) : x.toLocaleDateString('th-TH'));
+    };
+
+    async function api(path, token){
+      const res = await fetch(path, { headers: { 'Content-Type':'application/json', ...(token ? { Authorization:'Bearer ' + token } : {}) } });
+      const text = await res.text();
+      let data = {};
+      try { data = text ? JSON.parse(text) : {}; } catch { data = {}; }
+      if (!res.ok) throw new Error(data.error || 'Request failed');
+      return data;
+    }
+
+    function render(wage, settings){
+      const company = settings.company || 'S.W.BERNHARDT';
+      const address = settings.address || '471 หมู่ 11 ต.ทุ่งฝน อ.ทุ่งฝน จ.อุดรธานี';
+      const phone = settings.phone || '093-271-2139';
+      document.title = `สลิปเงินเดือน - ${wage.emp_name || 'พนักงาน'}`;
+      const gross = Number(wage.amount || 0);
+      const deduct = Number(wage.deduct || 0);
+      const net = gross - deduct;
+      document.getElementById('sheet').innerHTML = `
+        <div class="watermark">S.W.BERNHARDT<br>S.W.B.</div>
+        <section class="head">
+          <div>
+            <h1>สลิปเงินเดือน / Payroll Slip</h1>
+            <div>${escapeHtml(company)}</div>
+            <div>${escapeHtml(address)}</div>
+            <div>โทร ${escapeHtml(phone)}</div>
+          </div>
+          <div class="meta">
+            <div class="label">เลขที่</div>
+            <div class="value">${escapeHtml(wage.id || '-')}</div>
+            <div class="label" style="margin-top:12px">วันที่</div>
+            <div class="value">${fmtDate(wage.work_date)}</div>
+          </div>
+        </section>
+        <section class="section">
+          <div class="grid">
+            <div class="cell"><div class="label">ชื่อพนักงาน</div><div class="value">${escapeHtml(wage.emp_name || '-')}</div></div>
+            <div class="cell"><div class="label">แผนก</div><div class="value">${escapeHtml(wage.department || '-')}</div></div>
+            <div class="cell"><div class="label">รหัสพนักงาน</div><div class="value">${escapeHtml(wage.employee_id || '-')}</div></div>
+            <div class="cell"><div class="label">สถานะ</div><div class="value">${escapeHtml(wage.status || 'รอจ่าย')}</div></div>
+          </div>
+        </section>
+        <section class="section">
+          <table>
+            <thead><tr><th>รายการ</th><th class="r">จำนวน</th><th class="r">อัตรา</th><th class="r">รวม</th></tr></thead>
+            <tbody>
+              <tr><td>ค่าจ้าง${wage.department ? ' - ' + escapeHtml(wage.department) : ''}</td><td class="r">${fmtMoney(wage.quantity)}</td><td class="r">${fmtMoney(wage.rate)}</td><td class="r">${fmtMoney(gross)}</td></tr>
+            </tbody>
+          </table>
+          <div class="summary-box">
+            <div class="summary-item"><div class="label">ยอดรวม</div><div class="value">${fmtMoney(gross)}</div></div>
+            <div class="summary-item"><div class="label">หักอื่นๆ</div><div class="value">-${fmtMoney(deduct)}</div></div>
+            <div class="summary-item total"><div class="label">ยอดสุทธิ</div><div class="value">${fmtMoney(net)}</div></div>
+          </div>
+        </section>
+        <section class="footer">
+          <div class="sign-box">
+            <div class="sign-line">ผู้รับเงิน</div>
+          </div>
+          <div class="sign-box">
+            <div class="sign-line">ผู้จ่ายเงิน</div>
+          </div>
+          <div style="margin-top:20px;font-size:12px;color:var(--muted)">
+            ขอบคุณที่ใช้บริการ / Thank You / ขอบใจหลายๆ
+          </div>
+          <div style="margin-top:15px; text-align:center; font-size:10px; color:var(--muted); opacity:0.8;">
+            © S.W.BERNHARDT By Wisanu Bernhardt (odlaor) | 471 หมู่ 11 ต.ทุ่งฝน อ.ทุ่งฝน จ.อุดรธานี | โทร 093-271-2139
+          </div>
+        </section>`;
+      document.getElementById('state').hidden = true;
+      document.getElementById('sheet').hidden = false;
+    }
+
+    async function init(){
+      try{
+        const settingsPromise = api('/api/settings', tokenAdmin || tokenEmployee).catch(() => ({}));
+        if (tokenEmployee) {
+          const [wages, settings] = await Promise.all([api('/api/wages', tokenEmployee), settingsPromise]);
+          const item = (wages || []).find((x) => x.id === wageId);
+          if (!item) throw new Error('ไม่พบข้อมูลค่าแรง');
+          render(item, settings);
+          return;
+        }
+        if (tokenAdmin) {
+          const [wages, settings] = await Promise.all([api('/api/wages', tokenAdmin), settingsPromise]);
+          const item = (wages || []).find((x) => x.id === wageId);
+          if (!item) throw new Error('ไม่พบข้อมูลค่าแรง');
+          render(item, settings);
+          return;
+        }
+        throw new Error('ไม่พบสิทธิ์เข้าใช้งาน');
+      }catch(error){
+        document.getElementById('state').textContent = error.message || 'โหลดข้อมูลไม่สำเร็จ';
+      }
+    }
+    init();
+  </script>
+</body>
+</html>
